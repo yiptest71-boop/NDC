@@ -1,0 +1,6 @@
+{
+  "name": "NDC — Nexus Dock Control",
+  "description": "Universal hardware control center for the ESP32-based NEXUS desk dock and independent smart desk devices, featuring a complete Flutter Material 3 Android project and live interactive hardware console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

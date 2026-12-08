@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Deny cleartext HTTP globally, allow explicit local/LAN ESP32 endpoints -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- Allow cleartext HTTP to default ESP32 SoftAP and local subnets -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">192.168.4.1</domain>
+        <domain includeSubdomains="true">nexus.local</domain>
+        <domain includeSubdomains="true">esp32.local</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+    </domain-config>
+    <!-- Note: If connecting to custom LAN IPs (e.g. 192.168.1.x), Android uses base-config unless
+         cleartextTrafficPermitted is enabled on base-config or the user enables HTTPS on the dock.
+         See README.md for scoping cleartext to local subnets or TLS setup. -->
+</network-security-config>
